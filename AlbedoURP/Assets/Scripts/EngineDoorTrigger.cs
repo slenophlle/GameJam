@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class EngineDoorTrigger : MonoBehaviour
 {
+    [Header("Transform Values")] 
+
     public Transform leftDoor;
     public Transform rightDoor;
     public float moveDistance = 2.5f;
@@ -12,10 +14,14 @@ public class EngineDoorTrigger : MonoBehaviour
     private Vector3 rightDoorInitialPosition;
     private bool isTriggered = false;
 
+    private Soundmanager soundManager;
+    private bool doorOpenSoundPlayed = false;
+
     private void Start()
     {
         leftDoorInitialPosition = leftDoor.position;
         rightDoorInitialPosition = rightDoor.position;
+        soundManager = FindObjectOfType<Soundmanager>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -40,6 +46,10 @@ public class EngineDoorTrigger : MonoBehaviour
 
     private void Update()
     {
+        if (soundManager != null)
+        {
+            Debug.Log("bos");
+        }
         if (isTriggered)
         {
             OpenDoors();
@@ -50,6 +60,8 @@ public class EngineDoorTrigger : MonoBehaviour
     // Kapý açma iþlemi
     private void OpenDoors()
     {
+        soundManager.PlayDoorOpenSound();
+       // doorOpenSoundPlayed = true; // Kapý sesi çalýndý
         // Kapýlarý yavaþça aç
         leftDoor.position = Vector3.Lerp(leftDoor.position, leftDoorInitialPosition - Vector3.left * moveDistance, Time.deltaTime * moveSpeed);
         rightDoor.position = Vector3.Lerp(rightDoor.position, rightDoorInitialPosition - Vector3.right * moveDistance, Time.deltaTime * moveSpeed);
